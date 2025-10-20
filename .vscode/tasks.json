@@ -24,6 +24,32 @@
       "options": { "cwd": "${workspaceFolder}" },
       "group": "none",
       "problemMatcher": []
+    },
+    {
+      "label": "Flutter: Setup (create app, add dependency, apply main.dart)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "set -euo pipefail; if [ ! -d brightness_control ]; then flutter create brightness_control; fi; cd brightness_control; flutter pub add screen_brightness; cp -f ../templates/flutter_main.dart lib/main.dart"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flutter: Analyze",
+      "type": "shell",
+      "command": "flutter",
+      "args": ["analyze"],
+      "options": { "cwd": "${workspaceFolder}/brightness_control" },
+      "group": "test",
+      "problemMatcher": ["$dart-analyzer"]
+    },
+    {
+      "label": "Flutter: Build APK (release)",
+      "type": "shell",
+      "command": "flutter",
+      "args": ["build", "apk", "--release"],
+      "options": { "cwd": "${workspaceFolder}/brightness_control" },
+      "group": { "kind": "build", "isDefault": false },
+      "problemMatcher": []
     }
   ]
 }
